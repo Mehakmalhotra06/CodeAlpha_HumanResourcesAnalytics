@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Analytics Dashboard - Complete Layout</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .dashboard-card {
+            background: linear-gradient(145deg, #2a2a4a, #1e1e3a);
+            border: 1px solid rgba(64, 224, 208, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(64, 224, 208, 0.2);
+            border-color: rgba(64, 224, 208, 0.6);
+        }
+        
+        .kpi-card {
+            background: linear-gradient(135deg, #3a3a5a, #2a2a4a);
+            border-left: 4px solid #40e0d0;
+            transition: all 0.3s ease;
+        }
+        
+        .kpi-card:hover {
+            background: linear-gradient(135deg, #4a4a6a, #3a3a5a);
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(64, 224, 208, 0.3);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        
+        .small-chart {
+            height: 200px;
+        }
+        
+        .metric-item {
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+            background: rgba(64, 224, 208, 0.1);
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .metric-item:hover {
+            background: rgba(64, 224, 208, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcf7f);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-bar:hover {
+            height: 12px;
+            box-shadow: 0 0 10px rgba(64, 224, 208, 0.5);
+        }
+        
+        .table-row:hover {
+            background: rgba(64, 224, 208, 0.1);
+            transform: scale(1.02);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #40e0d0, #ff6b6b, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .icon-glow:hover {
+            text-shadow: 0 0 10px currentColor;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen p-4">
+    
+    <!-- Header -->
+    <div class="mb-6">
+        <div class="flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-bold gradient-text"><i class="fas fa-users mr-3"></i>HR Analytics Dashboard</h1>
+                <p class="text-gray-300 text-sm">Comprehensive Workforce Management & Analytics</p>
+            </div>
+            <div class="text-right">
+                <p class="text-sm text-gray-300">Last Updated: December 2024</p>
+                <p class="text-sm text-gray-300">Total Employees: 1,247</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-6 gap-4 mb-6">
+        <div class="kpi-card p-4 rounded-lg text-center">
+            <i class="fas fa-wallet text-2xl text-yellow-400 mb-2 icon-glow"></i>
+            <div class="text-2xl font-bold">₹45.2L</div>
+            <div class="text-sm text-gray-300">Avg Annual Salary</div>
+        </div>
+        <div class="kpi-card p-4 rounded-lg text-center">
+            <i class="fas fa-user-plus text-2xl text-blue-400 mb-2 icon-glow"></i>
+            <div class="text-2xl font-bold">89</div>
+            <div class="text-sm text-gray-300">New Hires</div>
+        </div>
+        <div class="kpi-card p-4 rounded-lg text-center">
+            <i class="fas fa-chart-line text-2xl text-green-400 mb-2 icon-glow"></i>
+            <div class="text-2xl font-bold">4.2/5</div>
+            <div class="text-sm text-gray-300">Satisfaction Score</div>
+        </div>
+        <div class="kpi-card p-4 rounded-lg text-center">
+            <i class="fas fa-percentage text-2xl text-orange-400 mb-2 icon-glow"></i>
+            <div class="text-2xl font-bold">3.8%</div>
+            <div class="text-sm text-gray-300">Turnover Rate</div>
+        </div>
+        <div class="kpi-card p-4 rounded-lg text-center">
+            <i class="fas fa-briefcase text-2xl text-purple-400 mb-2 icon-glow"></i>
+            <div class="text-2xl font-bold">32</div>
+            <div class="text-sm text-gray-300">Open Positions</div>
+        </div>
+        <div class="kpi-card p-4 rounded-lg text-center">
+            <i class="fas fa-star text-2xl text-pink-400 mb-2 icon-glow"></i>
+            <div class="text-2xl font-bold">87%</div>
+            <div class="text-sm text-gray-300">Performance Score</div>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-3 gap-6 mb-6">
+        <!-- Left Column - Recruitment Analytics -->
+        <div class="dashboard-card p-6 rounded-lg">
+            <h3 class="text-xl font-bold mb-4 flex items-center">
+                <i class="fas fa-funnel-dollar mr-2 text-blue-400"></i>Recruitment Analytics
+            </h3>
+            
+            <div class="chart-container mb-4">
+                <canvas id="recruitmentFunnel"></canvas>
+            </div>
+            
+            <div class="space-y-2">
+                <div class="metric-item flex justify-between">
+                    <span>Job Portals</span>
+                    <span class="text-green-400">45% (₹2.3L)</span>
+                </div>
+                <div class="metric-item flex justify-between">
+                    <span>Employee Referrals</span>
+                    <span class="text-blue-400">35% (₹1.8L)</span>
+                </div>
+                <div class="metric-item flex justify-between">
+                    <span>Campus Recruitment</span>
+                    <span class="text-purple-400">20% (₹1.2L)</span>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <h4 class="font-semibold mb-2">Hiring Forecast & Trends</h4>
+                <div class="chart-container small-chart">
+                    <canvas id="hiringTrends"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center Column - Employee Satisfaction -->
+        <div class="dashboard-card p-6 rounded-lg">
+            <h3 class="text-xl font-bold mb-4 flex items-center">
+                <i class="fas fa-heart mr-2 text-red-400"></i>Employee Satisfaction
+            </h3>
+            
+            <div class="chart-container mb-4">
+                <canvas id="satisfactionRadar"></canvas>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 text-center">
+                <div class="bg-gray-800 p-3 rounded">
+                    <div class="text-2xl font-bold text-green-400">92%</div>
+                    <div class="text-xs text-gray-300">Work-Life Balance</div>
+                </div>
+                <div class="bg-gray-800 p-3 rounded">
+                    <div class="text-2xl font-bold text-blue-400">88%</div>
+                    <div class="text-xs text-gray-300">Career Growth</div>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <h4 class="font-semibold mb-2">Satisfaction Trends</h4>
+                <div class="chart-container small-chart">
+                    <canvas id="satisfactionTrends"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column - Performance Overview -->
+        <div class="dashboard-card p-6 rounded-lg">
+            <h3 class="text-xl font-bold mb-4 flex items-center">
+                <i class="fas fa-trophy mr-2 text-yellow-400"></i>Performance Overview
+            </h3>
+            
+            <!-- Performance Rating Distribution -->
+            <div class="chart-container mb-4">
+                <canvas id="performanceDistribution"></canvas>
+            </div>
+            
+            <!-- Performance Metrics -->
+            <div class="space-y-2 mb-4">
+                <div class="metric-item">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm">Excellent (90-100%)</span>
+                        <span class="text-green-400 font-bold">28%</span>
+                    </div>
+                    <div class="progress-bar mt-1" style="width: 28%; background: #10b981;"></div>
+                </div>
+                <div class="metric-item">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm">Good (80-89%)</span>
+                        <span class="text-blue-400 font-bold">45%</span>
+                    </div>
+                    <div class="progress-bar mt-1" style="width: 45%; background: #3b82f6;"></div>
+                </div>
+                <div class="metric-item">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm">Average (70-79%)</span>
+                        <span class="text-yellow-400 font-bold">22%</span>
+                    </div>
+                    <div class="progress-bar mt-1" style="width: 22%; background: #f59e0b;"></div>
+                </div>
+                <div class="metric-item">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm">Needs Improvement</span>
+                        <span class="text-red-400 font-bold">5%</span>
+                    </div>
+                    <div class="progress-bar mt-1" style="width: 5%; background: #ef4444;"></div>
+                </div>
+            </div>
+            
+            <!-- Top Performers -->
+            <div class="bg-gray-800 p-3 rounded">
+                <h4 class="font-semibold mb-2 text-sm">Top Performers This Month</h4>
+                <div class="space-y-1 text-xs">
+                    <div class="flex justify-between">
+                        <span>Rajesh Kumar - IT</span>
+                        <span class="text-green-400">96%</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Priya Sharma - Sales</span>
+                        <span class="text-green-400">94%</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Amit Patel - Marketing</span>
+                        <span class="text-green-400">92%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Section -->
+    <div class="grid grid-cols-2 gap-6">
+        <!-- Department Breakdown -->
+        <div class="dashboard-card p-6 rounded-lg">
+            <h3 class="text-xl font-bold mb-4 flex items-center">
+                <i class="fas fa-sitemap mr-2 text-green-400"></i>Department Breakdown
+            </h3>
+            
+            <!-- Department Charts -->
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div class="chart-container small-chart">
+                    <canvas id="departmentHeadcount"></canvas>
+                </div>
+                <div class="chart-container small-chart">
+                    <canvas id="departmentSalary"></canvas>
+                </div>
+            </div>
+            
+            <!-- Department Details -->
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <h4 class="font-semibold mb-2 text-sm">Headcount by Department</h4>
+                    <div class="space-y-1 text-xs">
+                        <div class="metric-item flex justify-between">
+                            <span><i class="fas fa-laptop-code mr-1"></i>Engineering</span>
+                            <span class="text-blue-400 font-bold">445 (35.7%)</span>
+                        </div>
+                        <div class="metric-item flex justify-between">
+                            <span><i class="fas fa-chart-line mr-1"></i>Sales</span>
+                            <span class="text-green-400 font-bold">298 (23.9%)</span>
+                        </div>
+                        <div class="metric-item flex justify-between">
+                            <span><i class="fas fa-bullhorn mr-1"></i>Marketing</span>
+                            <span class="text-purple-400 font-bold">187 (15.0%)</span>
+                        </div>
+                        <div class="metric-item flex justify-between">
+                            <span><i class="fas fa-users-cog mr-1"></i>Operations</span>
+                            <span class="text-yellow-400 font-bold">156 (12.5%)</span>
+                        </div>
+                        <div class="metric-item flex justify-between">
+                            <span><i class="fas fa-user-tie mr-1"></i>HR</span>
+                            <span class="text-pink-400 font-bold">89 (7.1%)</span>
+                        </div>
+                        <div class="metric-item flex justify-between">
+                            <span><i class="fas fa-calculator mr-1"></i>Finance</span>
+                            <span class="text-orange-400 font-bold">72 (5.8%)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-2 text-sm">Avg Salary by Department</h4>
+                    <div class="space-y-1 text-xs">
+                        <div class="metric-item flex justify-between">
+                            <span>Engineering</span>
+                            <span class="text-blue-400 font-bold">₹58.2L</span>
+                        </div>
+                        <div class="metric-item flex justify-between">
+                            <span>Sales</span>
+                            <span class="text-green-400 font-bold">₹42.8L</span>
+                        </div>
+                        <div class="metric-item flex justify-between">
+                            <span>Marketing</span>
+                            <span class="text-purple-400 font-bold">₹38.5L</span>
+                        </div>
+                        <div class="metric-item flex justify-between">
+                            <span>Operations</span>
+                            <span class="text-yellow-400 font-bold">₹35.2L</span>
+                        </div>
+                        <div class="metric-item flex justify-between">
+                            <span>HR</span>
+                            <span class="text-pink-400 font-bold">₹41.8L</span>
+                        </div>
+                        <div class="metric-item flex justify-between">
+                            <span>Finance</span>
+                            <span class="text-orange-400 font-bold">₹52.6L</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Salary Distribution Analysis -->
+        <div class="dashboard-card p-6 rounded-lg">
+            <h3 class="text-xl font-bold mb-4 flex items-center">
+                <i class="fas fa-chart-bar mr-2 text-cyan-400"></i>Salary Distribution Analysis
+            </h3>
+            
+            <div class="chart-container mb-4">
+                <canvas id="salaryDistribution"></canvas>
+            </div>
+            
+            <!-- Recent Activities & Alerts -->
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <h4 class="font-semibold mb-2 text-sm"><i class="fas fa-bell mr-1 text-yellow-400"></i>Recent Activities & Alerts</h4>
+                    <div class="space-y-2 text-xs">
+                        <div class="metric-item">
+                            <div class="flex items-center">
+                                <i class="fas fa-user-plus text-green-400 mr-2"></i>
+                                <span>New hire onboarded</span>
+                            </div>
+                            <div class="text-gray-400">Priya Sen joined Engineering team</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="flex items-center">
+                                <i class="fas fa-exclamation-triangle text-yellow-400 mr-2"></i>
+                                <span>Performance review due</span>
+                            </div>
+                            <div class="text-gray-400">15 employees pending review</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="flex items-center">
+                                <i class="fas fa-birthday-cake text-pink-400 mr-2"></i>
+                                <span>Work anniversaries</span>
+                            </div>
+                            <div class="text-gray-400">8 employees this month</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-2 text-sm"><i class="fas fa-chart-pie mr-1 text-blue-400"></i>Quick Stats</h4>
+                    <div class="space-y-2 text-xs">
+                        <div class="metric-item flex justify-between">
+                            <span>Avg Age</span>
+                            <span class="text-cyan-400 font-bold">32.4 years</span>
+                        </div>
+                        <div class="metric-item flex justify-between">
+                            <span>Gender Ratio (M:F)</span>
+                            <span class="text-purple-400 font-bold">60:40</span>
+                        </div>
+                        <div class="metric-item flex justify-between">
+                            <span>Remote Workers</span>
+                            <span class="text-green-400 font-bold">35% (437)</span>
+                        </div>
+                        <div class="metric-item flex justify-between">
+                            <span>Avg Tenure</span>
+                            <span class="text-orange-400 font-bold">3.2 years</span>
+                        </div>
+                        <div class="metric-item flex justify-between">
+                            <span>Promotion Rate</span>
+                            <span class="text-yellow-400 font-bold">12% annually</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chart configurations with dark theme
+        const chartConfig = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: { color: '#e2e8f0' }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: { color: '#94a3b8' },
+                    grid: { color: 'rgba(148, 163, 184, 0.1)' }
+                },
+                y: {
+                    ticks: { color: '#94a3b8' },
+                    grid: { color: 'rgba(148, 163, 184, 0.1)' }
+                }
+            }
+        };
+
+        // Recruitment Funnel Chart
+        new Chart(document.getElementById('recruitmentFunnel'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Applications', 'Screening', 'Interview', 'Offers', 'Hired'],
+                datasets: [{
+                    data: [1000, 450, 220, 89, 67],
+                    backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6']
+                }]
+            },
+            options: {
+                ...chartConfig,
+                scales: {}
+            }
+        });
+
+        // Hiring Trends Chart
+        new Chart(document.getElementById('hiringTrends'), {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Actual Hires',
+                    data: [12, 19, 15, 25, 22, 30, 28, 35, 32, 29, 26, 31],
+                    borderColor: '#40e0d0',
+                    backgroundColor: 'rgba(64, 224, 208, 0.1)',
+                    tension: 0.4
+                }, {
+                    label: 'Forecasted',
+                    data: [14, 18, 16, 24, 20, 28, 26, 33, 30, 27, 24, 29],
+                    borderColor: '#ffd93d',
+                    backgroundColor: 'rgba(255, 217, 61, 0.1)',
+                    borderDash: [5, 5],
+                    tension: 0.4
+                }]
+            },
+            options: chartConfig
+        });
+
+        // Satisfaction Radar Chart
+        new Chart(document.getElementById('satisfactionRadar'), {
+            type: 'radar',
+            data: {
+                labels: ['Work-Life Balance', 'Career Growth', 'Compensation', 'Management', 'Culture', 'Benefits'],
+                datasets: [{
+                    label: 'Current Score',
+                    data: [92, 88, 85, 90, 87, 91],
+                    borderColor: '#40e0d0',
+                    backgroundColor: 'rgba(64, 224, 208, 0.2)'
+                }]
+            },
+            options: {
+                ...chartConfig,
+                scales: {
+                    r: {
+                        ticks: { color: '#94a3b8' },
+                        grid: { color: 'rgba(148, 163, 184, 0.3)' },
+                        pointLabels: { color: '#e2e8f0' }
+                    }
+                }
+            }
+        });
+
+        // Satisfaction Trends
+        new Chart(document.getElementById('satisfactionTrends'), {
+            type: 'line',
+            data: {
+                labels: ['Q1 2023', 'Q2 2023', 'Q3 2023', 'Q4 2023', 'Q1 2024', 'Q2 2024', 'Q3 2024', 'Q4 2024'],
+                datasets: [{
+                    label: 'Satisfaction Score',
+                    data: [3.8, 4.0, 4.1, 4.0, 4.2, 4.3, 4.2, 4.2],
+                    borderColor: '#ff6b6b',
+                    backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                    tension: 0.4
+                }]
+            },
+            options: chartConfig
+        });
+
+        // Performance Distribution
+        new Chart(document.getElementById('performanceDistribution'), {
+            type: 'bar',
+            data: {
+                labels: ['Excellent', 'Good', 'Average', 'Needs Improvement'],
+                datasets: [{
+                    data: [28, 45, 22, 5],
+                    backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#ef4444']
+                }]
+            },
+            options: {
+                ...chartConfig,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // Department Headcount
+        new Chart(document.getElementById('departmentHeadcount'), {
+            type: 'pie',
+            data: {
+                labels: ['Engineering', 'Sales', 'Marketing', 'Operations', 'HR', 'Finance'],
+                datasets: [{
+                    data: [445, 298, 187, 156, 89, 72],
+                    backgroundColor: ['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b', '#ec4899', '#f97316']
+                }]
+            },
+            options: {
+                ...chartConfig,
+                scales: {}
+            }
+        });
+
+        // Department Salary
+        new Chart(document.getElementById('departmentSalary'), {
+            type: 'bar',
+            data: {
+                labels: ['Eng', 'Fin', 'HR', 'Sales', 'Mkt', 'Ops'],
+                datasets: [{
+                    data: [58.2, 52.6, 41.8, 42.8, 38.5, 35.2],
+                    backgroundColor: ['#3b82f6', '#f97316', '#ec4899', '#10b981', '#8b5cf6', '#f59e0b']
+                }]
+            },
+            options: {
+                ...chartConfig,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // Salary Distribution
+        new Chart(document.getElementById('salaryDistribution'), {
+            type: 'bar',
+            data: {
+                labels: ['0-20L', '20-40L', '40-60L', '60-80L', '80L+'],
+                datasets: [{
+                    label: 'Number of Employees',
+                    data: [156, 423, 387, 198, 83],
+                    backgroundColor: ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6']
+                }]
+            },
+            options: chartConfig
+        });
+
+        // Add animation to KPI cards
+        document.querySelectorAll('.kpi-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'scale(1.05) rotateY(5deg)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1) rotateY(0deg)';
+            });
+        });
+
+        // Add pulse effect to icons
+        document.querySelectorAll('.icon-glow').forEach(icon => {
+            setInterval(() => {
+                icon.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    icon.style.transform = 'scale(1)';
+                }, 200);
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
